@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>⚡ FREE FIRE PROXY ZONE ⚡</title>
+<style>
+  :root{
+    --bg:#07090f; --neon:#00f0ff; --pink:#ff2d78; --gold:#ffd24a;
+    --green:#2bff88; --card:rgba(255,255,255,.04); --line:rgba(0,240,255,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;}
+  body{
+    background:radial-gradient(circle at 20% 10%,#10203a 0%,#07090f 55%) ,radial-gradient(circle at 80% 90%,#2a0a25 0%,transparent 50%);
+    color:#e8f6ff; min-height:100vh; overflow-x:hidden;
+  }
+  .grid-bg{position:fixed;inset:0;background-image:
+      linear-gradient(rgba(0,240,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,240,255,.05) 1px,transparent 1px);
+    background-size:40px 40px; z-index:0; pointer-events:none;}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:24px 16px 80px;}
+
+  /* LOGIN GATE */
+  #gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+    background:rgba(5,7,12,.92);backdrop-filter:blur(8px);}
+  .gate-box{width:min(380px,90vw);padding:32px 26px;border:1px solid var(--line);border-radius:18px;
+    background:linear-gradient(160deg,rgba(0,240,255,.08),rgba(255,45,120,.06));text-align:center;
+    box-shadow:0 0 40px rgba(0,240,255,.15);}
+  .gate-box h1{font-size:22px;letter-spacing:2px;margin-bottom:6px;
+    background:linear-gradient(90deg,var(--neon),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .gate-box p{font-size:13px;opacity:.7;margin-bottom:20px;}
+  .gate-box input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(0,0,0,.4);color:#fff;font-size:15px;letter-spacing:1px;outline:none;text-align:center;}
+  .gate-box button{margin-top:16px;width:100%;padding:13px;border:none;border-radius:10px;cursor:pointer;
+    font-weight:700;letter-spacing:1px;color:#04121a;background:linear-gradient(90deg,var(--neon),var(--green));
+    transition:.2s;}
+  .gate-box button:hover{filter:brightness(1.15);transform:translateY(-1px);}
+  #gateErr{color:var(--pink);font-size:12px;margin-top:10px;min-height:14px;}
+
+  /* HEADER */
+  header{text-align:center;padding:18px 0 10px;}
+  .logo{font-size:clamp(30px,7vw,58px);font-weight:900;letter-spacing:3px;line-height:1;
+    background:linear-gradient(90deg,var(--neon),var(--pink),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 18px rgba(0,240,255,.35));}
+  .sub{margin-top:8px;font-size:13px;letter-spacing:4px;color:var(--neon);opacity:.85;text-transform:uppercase;}
+  .marquee{margin:14px 0 24px;overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;}
+  .marquee span{display:inline-block;padding-left:100%;animation:scroll 18s linear infinite;color:var(--gold);font-size:13px;letter-spacing:1px;}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+  /* DEVICE CARDS */
+  .devices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:34px;}
+  .dev{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card);position:relative;overflow:hidden;
+    transition:.25s;}
+  .dev:hover{transform:translateY(-4px);box-shadow:0 0 30px rgba(0,240,255,.18);border-color:var(--neon);}
+  .dev .emoji{font-size:40px;}
+  .dev h3{margin:10px 0 4px;font-size:20px;letter-spacing:1px;}
+  .dev .tag{font-size:11px;color:var(--green);letter-spacing:2px;text-transform:uppercase;}
+  .dev ul{list-style:none;margin:14px 0 0;font-size:13px;opacity:.9;}
+  .dev ul li{padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.07);}
+  .dev ul li:before{content:'⚡ ';color:var(--neon);}
+  .badge{position:absolute;top:14px;right:14px;font-size:10px;background:var(--pink);color:#fff;padding:3px 8px;border-radius:20px;letter-spacing:1px;}
+
+  /* CUSTOMIZER */
+  .panel{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);margin-bottom:34px;}
+  .panel h2{font-size:20px;letter-spacing:1px;margin-bottom:4px;color:var(--neon);}
+  .panel .hint{font-size:12px;opacity:.6;margin-bottom:18px;}
+  .row{display:flex;flex-wrap:wrap;gap:18px;}
+  .field{flex:1;min-width:200px;}
+  .field label{display:block;font-size:12px;letter-spacing:1px;margin-bottom:8px;color:var(--gold);text-transform:uppercase;}
+  .field input[type=range]{width:100%;}
+  .field .val{float:right;color:var(--neon);font-weight:700;}
+  .field input[type=text]{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:#fff;outline:none;}
+  .preview{margin-top:18px;padding:16px;border-radius:12px;border:1px dashed var(--line);background:rgba(0,0,0,.3);font-size:14px;}
+  .preview b{color:var(--green);}
+  .genbtn{margin-top:16px;padding:12px 22px;border:none;border-radius:10px;cursor:pointer;font-weight:700;color:#04121a;
+    background:linear-gradient(90deg,var(--gold),var(--pink));letter-spacing:1px;}
+  .genbtn:hover{filter:brightness(1.12);}
+
+  /* DOWNLOAD */
+  .dl{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);margin-bottom:34px;text-align:center;}
+  .dl h2{color:var(--neon);letter-spacing:1px;margin-bottom:10px;}
+  .dl .apk{display:inline-flex;align-items:center;gap:10px;margin:14px 0;padding:14px 22px;border-radius:12px;
+    border:1px solid var(--green);background:rgba(43,255,136,.06);font-weight:700;letter-spacing:1px;}
+  .dl .apk .dl-ico{font-size:24px;}
+  .copy-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+  .copy-row input{flex:1;min-width:240px;padding:11px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--neon);outline:none;text-align:center;}
+  .copy-row button{padding:11px 18px;border:none;border-radius:9px;cursor:pointer;font-weight:700;color:#04121a;
+    background:linear-gradient(90deg,var(--neon),var(--green));}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);z-index:60;
+    background:var(--green);color:#04121a;padding:12px 22px;border-radius:30px;font-weight:700;letter-spacing:1px;
+    transition:.35s;box-shadow:0 8px 30px rgba(43,255,136,.4);}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  /* EXTRA FLAVOR */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:30px;}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;background:var(--card);}
+  .stat .num{font-size:28px;font-weight:900;color:var(--gold);}
+  .stat .lbl{font-size:11px;letter-spacing:1px;opacity:.7;text-transform:uppercase;margin-top:4px;}
+  .disclaimer{border:1px dashed var(--pink);border-radius:12px;padding:14px;font-size:12px;opacity:.7;text-align:center;margin-top:10px;}
+  footer{text-align:center;font-size:12px;opacity:.5;margin-top:30px;letter-spacing:1px;}
+  .glitch{animation:flick 3s infinite;}
+  @keyframes flick{0%,97%,100%24{opacity:1}98%{opacity:.4}99%{opacity:.8}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- PASSWORD GATE -->
+<div id="gate">
+  <div class="gate-box">
+    <h1>🔐 PROXY ZONE</h1>
+    <p>Enter access key to enter the zone</p>
+    <input id="pw" type="password" placeholder="ACCESS KEY" autocomplete="off" />
+    <button onclick="enter()">ENTER ZONE</button>
+    <div id="gateErr"></div>
+  </div>
+</div>
+
+<div class="wrap" id="app" style="display:none">
+  <header>
+    <div class="logo glitch">FREE FIRE<br>PROXY ZONE</div>
+    <div class="sub">Unlimited • Dims • CS Rank • More Matches</div>
+  </header>
+
+  <div class="marquee"><span>🔥 PC PROXY LIVE • 📱 iPHONE PROXY LIVE • 🤖 ANDROID PROXY LIVE • 💎 UNLIMITED DIAMONDS • 🏆 PLAYABLE CS RANK • 🎮 MORE MATCHES • 🔧 CUSTOMIZE YOUR LOADOUT • ⬇️ GRAB THE APK •</span></div>
+
+  <!-- DEVICE CARDS -->
+  <div class="devices">
+    <div class="dev">
+      <div class="badge">POPULAR</div>
+      <div class="emoji">🖥️</div>
+      <div class="tag">For PC / Emulator</div>
+      <h3>PC Proxy</h3>
+      <ul>
+        <li>Unlimited Diamonds</li>
+        <li>Playable CS Rank</li>
+        <li>More Matches (no cap)</li>
+        <li>Low ping tunnel</li>
+        <li>Anti-ban routing</li>
+      </ul>
+    </div>
+    <div class="dev">
+      <div class="badge">iOS</div>
+      <div class="emoji">📱</div>
+      <div class="tag">For iPhone / iPad</div>
+      <h3>iPhone Proxy</h3>
+      <ul>
+        <li>Unlimited Diamonds</li>
+        <li>Playable CS Rank</li>
+        <li>More Matches (no cap)</li>
+        <li>No jailbreak needed</li>
+        <li>Stealth profile</li>
+      </ul>
+    </div>
+    <div class="dev">
+      <div class="badge">ANDROID</div>
+      <div class="emoji">🤖</div>
+      <div class="tag">For Android</div>
+      <h3>Android Proxy</h3>
+      <ul>
+        <li>Unlimited Diamonds</li>
+        <li>Playable CS Rank</li>
+        <li>More Matches (no cap)</li>
+        <li>Root-free mode</li>
+        <li>Auto config</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CUSTOMIZER -->
+  <div class="panel">
+    <h2>🎛️ Loadout Customizer</h2>
+    <div class="hint">Tune your proxy profile — set exactly how many diamonds & coins you want.</div>
+    <div class="row">
+      <div class="field">
+        <label>Diamonds <span class="val" id="dimVal">99999</span></label>
+        <input id="dims" type="range" min="1000" max="999999" step="1000" value="99999" oninput="syncDim()">
+      </div>
+      <div class="field">
+        <label>Coins <span class="val" id="coinVal">50000</span></label>
+        <input id="coins" type="range" min="500" max="500000" step="500" value="50000" oninput="syncCoin()">
+      </div>
+      <div class="field">
+        <label>Player ID</label>
+        <input id="pid" type="text" placeholder="e.g. 2491857392" value="2491857392">
+      </div>
+      <div class="field">
+        <label>Server Region</label>
+        <input id="region" type="text" placeholder="e.g. IND, BR, US" value="IND">
+      </div>
+    </div>
+    <div class="preview" id="preview"></div>
+    <button class="genbtn" onclick="genConfig()">⚡ GENERATE CONFIG</button>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div class="dl">
+    <h2>⬇️ Download Zone APK</h2>
+    <div class="apk"><span class="dl-ico">📦</span> FF-ProxyZone-v3.2.1.apk</div>
+    <div class="copy-row">
+      <input id="dlLink" type="text" readonly value="https://github.com/Khalid-devjs/freefire-proxy-zone/releases/download/v3.2.1/FF-ProxyZone-v3.2.1.apk">
+      <button onclick="copyLink()">📋 COPY LINK</button>
+    </div>
+    <div class="disclaimer">⚠️ Demo / showcase project. Not affiliated with Garena. Features shown are simulated for presentation purposes.</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="num" id="s1">0</div><div class="lbl">Active Proxies</div></div>
+    <div class="stat"><div class="num" id="s2">0</div><div class="lbl">Diamonds Served</div></div>
+    <div class="stat"><div class="num" id="s3">0</div><div class="lbl">CS Rank Unlocks</div></div>
+    <div class="stat"><div class="num" id="s4">99.9%</div><div class="lbl">Uptime</div></div>
+  </div>
+
+  <footer>FREE FIRE PROXY ZONE • showcase build • owner: @khalid_dev</footer>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+  // Simple obfuscated password check (not real security)
+  const HASH = "khalid246";
+  function enter(){
+    const v = document.getElementById('pw').value.trim();
+    if(v === HASH){
+      document.getElementById('gate').style.display='none';
+      document.getElementById('app').style.display='block';
+      animateStats();
+    } else {
+      document.getElementById('gateErr').textContent = "❌ Wrong access key. Try again.";
+    }
+  }
+  document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')enter();});
+
+  function syncDim(){document.getElementById('dimVal').textContent=document.getElementById('dims').value;}
+  function syncCoin(){document.getElementById('coinVal').textContent=document.getElementById('coins').value;}
+
+  function genConfig(){
+    const d=document.getElementById('dims').value;
+    const c=document.getElementById('coins').value;
+    const p=document.getElementById('pid').value||'YOUR_ID';
+    const r=(document.getElementById('region').value||'IND').toUpperCase();
+    document.getElementById('preview').innerHTML =
+      `✅ <b>CONFIG READY</b><br>
+       Player: <b>${p}</b> • Region: <b>${r}</b><br>
+       Diamonds: <b>${Number(d).toLocaleString()}</b> • Coins: <b>${Number(c).toLocaleString()}</b><br>
+       <span style="opacity:.7;font-size:12px">Stream injected • CS Rank: PLAYABLE • Match cap: OFF</span>`;
+    showToast('⚡ Config generated!');
+  }
+
+  function copyLink(){
+    const i=document.getElementById('dlLink');
+    i.select(); i.setSelectionRange(0,99999);
+    navigator.clipboard.writeText(i.value).then(()=>showToast('📋 Link copied!')).catch(()=>{document.execCommand('copy');showToast('📋 Link copied!');});
+  }
+
+  let toastT;
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg; t.classList.add('show');
+    clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),1800);
+  }
+
+  function animateStats(){
+    count('s1', 48213); count('s2', 9920441); count('s3', 31750);
+  }
+  function count(id,target){
+    const el=document.getElementById(id); let n=0; const step=Math.ceil(target/60);
+    const t=setInterval(()=>{n+=step; if(n>=target){n=target;clearInterval(t);} el.textContent=n.toLocaleString();},22);
+  }
+</script>
+</body>
+</html>
